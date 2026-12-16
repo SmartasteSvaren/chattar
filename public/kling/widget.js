@@ -1,4 +1,4 @@
-/*! Smartsvar chatt v4.1 – en fil för alla kunder.
+/*! Smartsvar chatt v4.2 – en fil för alla kunder.
     Laddas med <script src=".../widget.js" data-bot="kund" defer></script> (konfigurationen hämtas från clients/kund.json bredvid filen),
     med data-config="chat.json", eller med window.SMARTSVAR = { ... } före skriptet.
     Inbäddad (testchatt): SmartsvarChat.mount(config, { inline: element }).
@@ -95,6 +95,8 @@
     var brand = contrast(P, '#ffffff') < 1.7 ? D : P, edge = contrast(A, '#ffffff') >= 2.2 ? A : D; // vit/pastell blir mörk variant
     // Tonen överst i samtalet: knappfärgen (eller huvudfärgen) lyser från övre vänstra hörnet och bleknar nedåt mot en nästan vit botten.
     var pc = p[1] > .03, ac = a[1] > .03, th = ac ? a : (pc ? p : null), bh = pc ? p : (ac ? a : null);
+    // colors.tone (valfri): varumärkets egen ton för bakgrunden och startfrågorna, när knappfärgen inte är den som ger sajten dess känsla.
+    var tn = c.tone ? toLch(hex(rgb(c.tone))) : null; if (tn && tn[1] > .01) { th = tn; bh = tn; }
     var base = lch(.985, bh ? Math.min(bh[1] * .1, .006) : 0, bh ? bh[2] : 0);
     var glow1 = th ? lch(.93, Math.min(th[1] * .38, .043), th[2]) : lch(.94, 0, 0);
     var glow2 = th ? lch(.958, Math.min(th[1] * .27, .028), th[2]) : lch(.962, 0, 0);
@@ -1474,7 +1476,7 @@
   /* ---------- Publikt API ---------- */
   var current = null;
   var API = window.SmartsvarChat = {
-    __v: '4.1.0', base: BASE, mount: mount,
+    __v: '4.2.0', base: BASE, mount: mount,
     init: function (config) { API.destroy(); current = mount(config || {}); return API; },
     destroy: function () { if (current) { current.destroy(); current = null; } return API; },
     update: function (config) { if (current) current.update(config); return API; },

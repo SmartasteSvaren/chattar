@@ -25,7 +25,7 @@ window.SMARTSVAR = {
     "Hjälper ni till att starta aktiebolag?",
     "Vem ska jag prata med om löner?",
   ],
-  startStyle: "list",                           // "chips" = pratbubblor, "list" = lista med pilar
+  startStyle: "chips",                           // "chips" = pratbubblor, "list" = lista med pilar
   teaser: "Funderar du på ny redovisningsbyrå? Fråga mig.", // Popupen bredvid knappen ("" = ingen popup)
   teaserDelay: 4000,                            // När popupen visas, i millisekunder
   footnote: "",                                 // Liten text längst ned ("" = "Drivs av Smartsvar")
@@ -36,19 +36,20 @@ window.SMARTSVAR = {
     primary: "#1E2941",                         // Sajtens mörkblå (header, rubriker)
     accent: "#848DA6",                          // Sajtens knappfärg, blågrå
     dark: "",                                   // Fet text och länkar ("" = räknas fram)
+    tone: "#E9D9C1",                            // Tonen i bakgrunden och startfrågorna: sajtens varma beige
   },
   font: "classic",
   fonts: {
     heading: "Cormorant Upright",               // Samma rubriktypsnitt som klingredovisning.se
     body: "Open Sans",                          // Samma brödtext som sajten
-    weight: 600,                                // Rubrikens vikt
+    weight: 700,                                // Rubrikens vikt
   },
   shape: "sharp",                               // Sajtens knappar har raka hörn
 
   /* ---------- Symbolen (i rubriken, bredvid svaren och på knappen) ---------- */
   symbol: "image",                              // "image" = bilden, "icon" = ikonen, "monogram" = bokstäverna
   mark: "https://media2.klingredovisning.se/2021/02/cropped-kr-ikon-192x192.png", // Sajtens runda kr-symbol
-  wordmark: "",                                 // Bred logga i headern ("" = ingen)
+  wordmark: "https://klingredovisning.se/wp-content/uploads/2021/01/krab-logga-menu3.png", // Sajtens breda logga, ersätter symbolen och namnet i headern
   logoBg: "#1E2941",                            // Färgen bakom bilden
   icon: "",
   monogram: "KR",
@@ -80,7 +81,7 @@ window.SMARTSVAR = {
   iconSvg: "",
   thinkingSvg: "",
 };
-/*! Smartsvar chatt v4.1 – en fil för alla kunder.
+/*! Smartsvar chatt v4.2 – en fil för alla kunder.
     Laddas med <script src=".../widget.js" data-bot="kund" defer></script> (konfigurationen hämtas från clients/kund.json bredvid filen),
     med data-config="chat.json", eller med window.SMARTSVAR = { ... } före skriptet.
     Inbäddad (testchatt): SmartsvarChat.mount(config, { inline: element }).
@@ -177,6 +178,8 @@ window.SMARTSVAR = {
     var brand = contrast(P, '#ffffff') < 1.7 ? D : P, edge = contrast(A, '#ffffff') >= 2.2 ? A : D; // vit/pastell blir mörk variant
     // Tonen överst i samtalet: knappfärgen (eller huvudfärgen) lyser från övre vänstra hörnet och bleknar nedåt mot en nästan vit botten.
     var pc = p[1] > .03, ac = a[1] > .03, th = ac ? a : (pc ? p : null), bh = pc ? p : (ac ? a : null);
+    // colors.tone (valfri): varumärkets egen ton för bakgrunden och startfrågorna, när knappfärgen inte är den som ger sajten dess känsla.
+    var tn = c.tone ? toLch(hex(rgb(c.tone))) : null; if (tn && tn[1] > .01) { th = tn; bh = tn; }
     var base = lch(.985, bh ? Math.min(bh[1] * .1, .006) : 0, bh ? bh[2] : 0);
     var glow1 = th ? lch(.93, Math.min(th[1] * .38, .043), th[2]) : lch(.94, 0, 0);
     var glow2 = th ? lch(.958, Math.min(th[1] * .27, .028), th[2]) : lch(.962, 0, 0);
@@ -1556,7 +1559,7 @@ window.SMARTSVAR = {
   /* ---------- Publikt API ---------- */
   var current = null;
   var API = window.SmartsvarChat = {
-    __v: '4.1.0', base: BASE, mount: mount,
+    __v: '4.2.0', base: BASE, mount: mount,
     init: function (config) { API.destroy(); current = mount(config || {}); return API; },
     destroy: function () { if (current) { current.destroy(); current = null; } return API; },
     update: function (config) { if (current) current.update(config); return API; },
