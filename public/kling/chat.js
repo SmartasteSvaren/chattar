@@ -24,7 +24,7 @@ window.SMARTSVAR = {
     "Hjälper ni till att starta aktiebolag?",
     "Vem ska jag prata med om löner?",
   ],
-  startStyle: "list",                           // "chips" = pratbubblor, "list" = lista med pilar
+  startStyle: "chips",                           // "chips" = pratbubblor, "list" = lista med pilar
   teaser: "Funderar du på ny redovisningsbyrå? Fråga mig.", // Popupen bredvid knappen ("" = ingen popup)
   teaserDelay: 4000,                            // När popupen visas, i millisekunder
   footnote: "",                                 // Liten text längst ned ("" = "Drivs av Smartsvar")
@@ -35,19 +35,20 @@ window.SMARTSVAR = {
     primary: "#1E2941",                         // Sajtens mörkblå (header, rubriker)
     accent: "#848DA6",                          // Sajtens knappfärg, blågrå
     dark: "",                                   // Fet text och länkar ("" = räknas fram)
+    tone: "#E9D9C1",                            // Tonen i bakgrunden och startfrågorna: sajtens varma beige
   },
   font: "classic",
   fonts: {
     heading: "Cormorant Upright",               // Samma rubriktypsnitt som klingredovisning.se
     body: "Open Sans",                          // Samma brödtext som sajten
-    weight: 600,                                // Rubrikens vikt
+    weight: 700,                                // Rubrikens vikt
   },
   shape: "sharp",                               // Sajtens knappar har raka hörn
 
   /* ---------- Symbolen (i rubriken, bredvid svaren och på knappen) ---------- */
   symbol: "image",                              // "image" = bilden, "icon" = ikonen, "monogram" = bokstäverna
   mark: "https://media2.klingredovisning.se/2021/02/cropped-kr-ikon-192x192.png", // Sajtens runda kr-symbol
-  wordmark: "",                                 // Bred logga i headern ("" = ingen)
+  wordmark: "https://klingredovisning.se/wp-content/uploads/2021/01/krab-logga-menu3.png", // Sajtens breda logga, ersätter symbolen och namnet i headern
   logoBg: "#1E2941",                            // Färgen bakom bilden
   icon: "",
   monogram: "KR",
