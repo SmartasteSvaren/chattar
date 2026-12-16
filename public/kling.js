@@ -16,8 +16,8 @@ window.SMARTSVAR = {
 
   /* ---------- Texter ---------- */
   launcherText: "Fråga oss",                    // Texten på chattknappen
-  headline: "Auktoriserad redovisningsbyrå",    // Den stora rubriken överst i chatten
-  tagline: "Bokföring, bokslut, lön och rådgivning i Borlänge", // Den lilla raden under rubriken
+  headline: "Redovisning och lön sedan 2012",   // Den stora rubriken överst i chatten (från sajtens startsida)
+  tagline: "Auktoriserad redovisningsbyrå i Borlänge", // Den lilla raden under rubriken
   greeting: "Hej och välkommen till Kling Redovisning! Jag är byråns AI-assistent. Fråga om våra tjänster, vem du ska kontakta eller hur det går till att bli kund.",
   placeholder: "Skriv din fråga…",              // Texten i skrivrutan
   suggestions: [                                // Startfrågorna, högst 3
@@ -60,7 +60,7 @@ window.SMARTSVAR = {
   /* ---------- Placering ---------- */
   offsetBottom: 24,
   offsetRight: 24,
-  zIndex: 2147483000,
+  zIndex: 999998,                               // Över sajtens meny (99999), under kakrutan (999999) så att knappen inte täcker "Jag accepterar alla"
 
   /* ---------- Småtexter i chatten ---------- */
   texts: {
